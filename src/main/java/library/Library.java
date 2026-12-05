@@ -83,4 +83,13 @@ public class Library {
         activeLoan.setReturnDate(today);
         copy.setAvailable(true);
     }
+    public List<Book> searchByTitle(String keyword) {
+        if (keyword == null) {
+            return List.of();
+        }
+        String normalizedKeyword = keyword.toLowerCase();
+        return booksByIsbn.values().stream()
+                .filter(book -> book.getTitle().toLowerCase().contains(normalizedKeyword))
+                .toList();
+    }
 }

@@ -4,6 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -89,5 +90,13 @@ class LibraryTest {
     void returningCopyNotOnLoanThrowsIllegalStateException() {
         assertThrows(IllegalStateException.class,
                 () -> library.returnCopy("C-001", DAY));
+    }
+    @Test
+    void searchByTitleIgnoresCase() {
+        library.addBook(new Book("978-0-00-000002-8", "Clean Architecture", 2017));
+
+        List<Book> results = library.searchByTitle("engineering");
+        assertEquals(1, results.size());
+        assertEquals(ISBN, results.get(0).getIsbn());
     }
 }
